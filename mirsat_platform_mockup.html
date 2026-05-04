@@ -1,0 +1,798 @@
+
+<h2 class="sr-only">نموذج تصميم منصة مرساة — رحلة العميل والخبير من التشخيص إلى التقارير</h2>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;direction:rtl}
+.screen{display:none;width:100%;min-height:600px}
+.screen.active{display:block}
+:root{--g1:#1A5C38;--g2:#2E7D52;--gl:#E8F5EE;--au:#B8860B;--al:#FDF6E3;--p1:#3D1A6B;--pl:#F0EBF9;--b1:#1A3D6B;--bl:#EBF0FA;--sl:#1C2B3A;--mt:#4A5568;--sm:#F7F9FB;--ru:#E2E8F0;--wh:#FFFFFF}
+
+/* NAV BAR */
+.topbar{background:var(--g1);padding:10px 20px;display:flex;align-items:center;justify-content:space-between}
+.topbar-brand{color:#fff;font-size:18px;font-weight:700;letter-spacing:-.3px}
+.topbar-sub{color:rgba(255,255,255,.7);font-size:12px;margin-top:2px}
+.topbar-nav{display:flex;gap:8px}
+.topbar-btn{background:rgba(255,255,255,.15);color:#fff;border:none;padding:6px 14px;border-radius:6px;font-size:13px;cursor:pointer;font-family:Arial}
+.topbar-btn:hover{background:rgba(255,255,255,.25)}
+.topbar-btn.gold{background:var(--au);color:#fff}
+
+/* LANDING */
+.landing-hero{position:relative;background:var(--g1);padding:48px 32px 40px;text-align:center;overflow:hidden}
+.landing-hero h1{color:#fff;font-size:32px;font-weight:700;margin-bottom:8px}
+.landing-hero p{color:rgba(255,255,255,.8);font-size:15px;margin-bottom:28px}
+.hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn-hero{padding:12px 28px;border-radius:8px;font-size:15px;font-weight:700;cursor:pointer;border:none;font-family:Arial}
+.btn-client{background:var(--au);color:#fff}
+.btn-expert{background:#fff;color:var(--g1)}
+.skyline{display:flex;align-items:flex-end;justify-content:center;gap:4px;margin:24px 0 0;opacity:.35}
+.skyline span{background:rgba(255,255,255,.9);border-radius:2px 2px 0 0}
+
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:20px 24px;background:#fff;border-bottom:1px solid var(--ru)}
+.stat-card{background:var(--sm);border-radius:8px;padding:14px;text-align:center}
+.stat-num{font-size:22px;font-weight:700;color:var(--g1)}
+.stat-lbl{font-size:12px;color:var(--mt);margin-top:4px}
+
+.about-section{padding:24px;display:grid;grid-template-columns:1fr 1fr;gap:20px;background:#fff}
+.about-card{background:var(--gl);border-right:4px solid var(--g1);padding:16px;border-radius:0 8px 8px 0}
+.about-card h3{color:var(--g1);font-size:15px;margin-bottom:8px}
+.about-card p{color:var(--sl);font-size:13px;line-height:1.6}
+
+.contact-bar{background:var(--g1);padding:16px 24px;display:flex;gap:24px;justify-content:center;flex-wrap:wrap}
+.contact-item{color:rgba(255,255,255,.9);font-size:13px;display:flex;align-items:center;gap:6px}
+.contact-dot{width:8px;height:8px;background:var(--au);border-radius:50%}
+
+/* LOGIN SELECT */
+.login-wrap{padding:40px 24px;background:#fff;min-height:500px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px}
+.login-title{font-size:22px;font-weight:700;color:var(--g1);text-align:center}
+.login-cards{display:flex;gap:20px;flex-wrap:wrap;justify-content:center}
+.login-card{width:220px;padding:28px 20px;border-radius:12px;text-align:center;cursor:pointer;border:2px solid var(--ru);background:#fff;transition:border-color .2s}
+.login-card:hover{border-color:var(--g2)}
+.login-card.client:hover{border-color:var(--au)}
+.login-icon{width:56px;height:56px;border-radius:50%;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:24px}
+.login-card h3{font-size:15px;color:var(--sl);margin-bottom:6px}
+.login-card p{font-size:12px;color:var(--mt);line-height:1.5}
+
+/* SIDEBAR + MAIN LAYOUT */
+.portal-layout{display:grid;grid-template-columns:200px 1fr;min-height:560px;background:#fff}
+.sidebar{background:var(--sl);padding:0}
+.sidebar-brand{padding:16px;border-bottom:1px solid rgba(255,255,255,.1)}
+.sidebar-brand .name{color:#fff;font-size:15px;font-weight:700}
+.sidebar-brand .role{color:rgba(255,255,255,.5);font-size:11px;margin-top:2px}
+.sidebar-menu{padding:8px 0}
+.menu-item{padding:10px 16px;color:rgba(255,255,255,.7);font-size:13px;cursor:pointer;display:flex;align-items:center;gap:8px;border-right:3px solid transparent}
+.menu-item:hover{background:rgba(255,255,255,.07);color:#fff}
+.menu-item.active{background:rgba(255,255,255,.12);color:#fff;border-right-color:var(--au)}
+.menu-dot{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.4)}
+.menu-item.active .menu-dot{background:var(--au)}
+
+.main-area{background:var(--sm);overflow-y:auto}
+.main-header{background:#fff;padding:14px 20px;border-bottom:1px solid var(--ru);display:flex;align-items:center;justify-content:space-between}
+.main-title{font-size:16px;font-weight:700;color:var(--sl)}
+.main-sub{font-size:12px;color:var(--mt);margin-top:2px}
+.badge{padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700}
+.badge-green{background:var(--gl);color:var(--g1)}
+.badge-gold{background:var(--al);color:var(--au)}
+.badge-blue{background:var(--bl);color:var(--b1)}
+.badge-purple{background:var(--pl);color:var(--p1)}
+.badge-gray{background:#F1F5F9;color:#475569}
+
+.content-pad{padding:16px}
+
+/* STEP WIZARD */
+.steps-bar{display:flex;padding:12px 20px;background:#fff;border-bottom:1px solid var(--ru);gap:0;overflow-x:auto}
+.step{display:flex;align-items:center;gap:6px;padding:0 12px;cursor:pointer;opacity:.5}
+.step.active{opacity:1}
+.step.done{opacity:.7}
+.step-num{width:24px;height:24px;border-radius:50%;background:var(--ru);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--mt);flex-shrink:0}
+.step.active .step-num{background:var(--g1);color:#fff}
+.step.done .step-num{background:var(--g2);color:#fff}
+.step-lbl{font-size:12px;color:var(--sl);white-space:nowrap}
+.step-arrow{color:var(--ru);font-size:14px;margin:0 4px}
+
+/* CARDS */
+.card{background:#fff;border-radius:8px;border:1px solid var(--ru);padding:16px;margin-bottom:12px}
+.card-title{font-size:14px;font-weight:700;color:var(--sl);margin-bottom:12px;display:flex;align-items:center;justify-content:space-between}
+.card-title small{font-size:11px;font-weight:400;color:var(--mt)}
+
+.form-row{margin-bottom:12px}
+.form-label{font-size:12px;color:var(--mt);margin-bottom:4px;display:block}
+.form-input{width:100%;padding:8px 12px;border:1px solid var(--ru);border-radius:6px;font-size:13px;font-family:Arial;color:var(--sl);background:#fff;text-align:right}
+.form-select{width:100%;padding:8px 12px;border:1px solid var(--ru);border-radius:6px;font-size:13px;font-family:Arial;color:var(--sl);background:#fff;text-align:right}
+.form-textarea{width:100%;padding:8px 12px;border:1px solid var(--ru);border-radius:6px;font-size:13px;font-family:Arial;color:var(--sl);background:#fff;min-height:80px;text-align:right;resize:vertical}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+.tag{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:20px;font-size:12px;margin:2px;cursor:pointer}
+.tag-active{background:var(--gl);color:var(--g1);border:1px solid var(--g2)}
+.tag-inactive{background:var(--sm);color:var(--mt);border:1px solid var(--ru)}
+
+/* DASHBOARD */
+.kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.kpi-card{background:#fff;border-radius:8px;padding:14px;border:1px solid var(--ru);text-align:center}
+.kpi-val{font-size:24px;font-weight:700}
+.kpi-lbl{font-size:11px;color:var(--mt);margin-top:4px}
+.kpi-delta{font-size:11px;margin-top:4px;font-weight:700}
+.delta-up{color:#059669}
+.delta-neutral{color:var(--au)}
+
+.rec-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.rec-card{background:#fff;border-radius:8px;border-right:4px solid var(--g1);padding:14px;border-top:1px solid var(--ru);border-bottom:1px solid var(--ru);border-left:1px solid var(--ru)}
+.rec-title{font-size:13px;font-weight:700;color:var(--sl);margin-bottom:6px}
+.rec-meta{display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.rec-owner{font-size:11px;color:var(--mt)}
+.progress-bar{height:6px;background:var(--ru);border-radius:3px;overflow:hidden}
+.progress-fill{height:100%;border-radius:3px}
+
+.members-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.member-chip{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--ru);border-radius:24px;padding:6px 12px}
+.member-avatar{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;flex-shrink:0}
+.member-name{font-size:12px;color:var(--sl)}
+.member-role{font-size:10px;color:var(--mt)}
+
+/* CHART AREA */
+.chart-wrap{position:relative;width:100%;height:180px;margin-bottom:14px}
+
+/* EXPERT PROJECTS */
+.proj-tabs{display:flex;gap:0;border-bottom:1px solid var(--ru);background:#fff;padding:0 16px}
+.proj-tab{padding:10px 16px;font-size:13px;color:var(--mt);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap}
+.proj-tab.active{color:var(--g1);border-bottom-color:var(--g1);font-weight:700}
+.proj-list{padding:14px}
+.proj-item{background:#fff;border-radius:8px;border:1px solid var(--ru);padding:14px;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between;cursor:pointer}
+.proj-item:hover{border-color:var(--g2)}
+.proj-info h4{font-size:14px;font-weight:700;color:var(--sl);margin-bottom:4px}
+.proj-info p{font-size:12px;color:var(--mt)}
+.proj-actions{display:flex;gap:6px;align-items:center}
+
+/* REPORTS */
+.report-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.report-card{background:#fff;border-radius:8px;border:1px solid var(--ru);padding:14px}
+.report-icon{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:10px}
+.report-title{font-size:13px;font-weight:700;color:var(--sl);margin-bottom:4px}
+.report-desc{font-size:11px;color:var(--mt);line-height:1.5;margin-bottom:10px}
+
+/* MESSAGES */
+.msg-layout{display:grid;grid-template-columns:180px 1fr;min-height:400px;border:1px solid var(--ru);border-radius:8px;overflow:hidden;background:#fff}
+.msg-list{border-left:1px solid var(--ru);background:var(--sm)}
+.msg-item{padding:10px 12px;border-bottom:1px solid var(--ru);cursor:pointer}
+.msg-item.active{background:var(--gl)}
+.msg-item-name{font-size:13px;font-weight:700;color:var(--sl)}
+.msg-item-preview{font-size:11px;color:var(--mt);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.msg-unread{width:8px;height:8px;background:var(--g1);border-radius:50%;flex-shrink:0}
+.chat-area{display:flex;flex-direction:column}
+.chat-header{padding:12px 16px;border-bottom:1px solid var(--ru);background:#fff}
+.chat-header h4{font-size:14px;font-weight:700;color:var(--sl)}
+.chat-header p{font-size:11px;color:var(--mt)}
+.chat-msgs{flex:1;padding:14px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;min-height:200px}
+.msg-bubble{max-width:75%;padding:10px 14px;border-radius:12px;font-size:13px;line-height:1.5}
+.msg-me{background:var(--g1);color:#fff;align-self:flex-start;border-bottom-right-radius:4px}
+.msg-other{background:var(--sm);color:var(--sl);align-self:flex-end;border-bottom-left-radius:4px;border:1px solid var(--ru)}
+.msg-time{font-size:10px;opacity:.6;margin-top:4px}
+.chat-input-row{padding:12px 16px;border-top:1px solid var(--ru);display:flex;gap:8px}
+.chat-input-row input{flex:1;padding:8px 12px;border:1px solid var(--ru);border-radius:6px;font-size:13px;font-family:Arial;text-align:right}
+.send-btn{background:var(--g1);color:#fff;border:none;padding:8px 16px;border-radius:6px;font-size:13px;cursor:pointer;font-family:Arial}
+
+.action-bar{padding:14px 16px;border-top:1px solid var(--ru);background:#fff;display:flex;gap:8px;justify-content:flex-end}
+.btn-primary{background:var(--g1);color:#fff;border:none;padding:9px 20px;border-radius:6px;font-size:13px;font-weight:700;cursor:pointer;font-family:Arial}
+.btn-primary:hover{background:var(--g2)}
+.btn-secondary{background:#fff;color:var(--g1);border:1px solid var(--g1);padding:9px 20px;border-radius:6px;font-size:13px;cursor:pointer;font-family:Arial}
+.btn-gold{background:var(--au);color:#fff;border:none;padding:9px 20px;border-radius:6px;font-size:13px;font-weight:700;cursor:pointer;font-family:Arial}
+
+.divider{height:1px;background:var(--ru);margin:14px 0}
+</style>
+
+<div id="screen-landing" class="screen active">
+  <div class="topbar">
+    <div><div class="topbar-brand">مرساة الأعمال</div><div class="topbar-sub">ارسِ قراراتك على بيانات</div></div>
+    <div class="topbar-nav">
+      <button class="topbar-btn" onclick="showScreen('screen-login')">دخول العميل</button>
+      <button class="topbar-btn gold" onclick="showScreen('screen-expert')">دخول الخبراء</button>
+    </div>
+  </div>
+  <div class="landing-hero">
+    <h1>نُحوّل الاستشارة من حدث إلى قدرة مؤسسية دائمة</h1>
+    <p>نُثبت أن المشكلة حُلّت — لا أن التقرير سُلّم</p>
+    <div class="hero-btns">
+      <button class="btn-hero btn-client" onclick="showScreen('screen-client')">ابدأ رحلتك كعميل</button>
+      <button class="btn-hero btn-expert" onclick="showScreen('screen-expert')">بوابة الخبراء والموظفين</button>
+    </div>
+    <div class="skyline">
+      <span style="width:8px;height:40px"></span><span style="width:10px;height:60px"></span><span style="width:6px;height:35px"></span>
+      <span style="width:14px;height:90px"></span><span style="width:8px;height:50px"></span><span style="width:20px;height:120px"></span>
+      <span style="width:12px;height:70px"></span><span style="width:18px;height:100px"></span><span style="width:8px;height:45px"></span>
+      <span style="width:16px;height:110px"></span><span style="width:10px;height:55px"></span><span style="width:6px;height:30px"></span>
+      <span style="width:22px;height:140px"></span><span style="width:8px;height:48px"></span><span style="width:14px;height:80px"></span>
+      <span style="width:10px;height:60px"></span><span style="width:18px;height:95px"></span><span style="width:6px;height:38px"></span>
+      <span style="width:12px;height:72px"></span><span style="width:20px;height:115px"></span>
+    </div>
+  </div>
+  <div class="stats-row">
+    <div class="stat-card"><div class="stat-num">+12B</div><div class="stat-lbl">ريال — حجم سوق الاستشارات السعودي</div></div>
+    <div class="stat-card"><div class="stat-num">0</div><div class="stat-lbl">منافس مباشر في المنطقة</div></div>
+    <div class="stat-card"><div class="stat-num">3</div><div class="stat-lbl">مستويات إثبات متكاملة</div></div>
+    <div class="stat-card"><div class="stat-num">6</div><div class="stat-lbl">ركيزة خدمية شاملة</div></div>
+  </div>
+  <div class="about-section">
+    <div class="about-card"><h3>من نحن</h3><p>شركة سعودية متخصصة في تمكين المؤسسات وتطوير قدراتها، تقيس نجاحها بفعالية الحل واستدامته لا بتحسّن الأرقام فحسب.</p></div>
+    <div class="about-card" style="border-right-color:var(--au)"><h3>رؤيتنا</h3><p>نُنشئ فئة جديدة في سوق الاستشارات: إثبات فعالية الحل المؤسسي واستدامته بالبيانات لا بالتقارير.</p></div>
+    <div class="about-card" style="border-right-color:var(--b1)"><h3>خدماتنا</h3><p>الحوكمة الرقمية · الابتكار المؤسسي · التميز المؤسسي · تمكين القدرات · الاستدامة المؤسسية · قياس الأثر</p></div>
+    <div class="about-card" style="border-right-color:var(--p1)"><h3>منهجيتنا</h3><p>تشخيص جذري ← تصميم الحل ← تنفيذ تشاركي ← قياس الأداء ← إثبات فعالية الحل واستدامته</p></div>
+  </div>
+  <div class="contact-bar">
+    <div class="contact-item"><div class="contact-dot"></div>الرياض — المملكة العربية السعودية</div>
+    <div class="contact-item"><div class="contact-dot"></div>info@mirsat.sa</div>
+    <div class="contact-item"><div class="contact-dot"></div>+966 5X XXX XXXX</div>
+    <div class="contact-item"><div class="contact-dot"></div>@mirsat_sa</div>
+  </div>
+</div>
+
+<div id="screen-login" class="screen">
+  <div class="topbar">
+    <div><div class="topbar-brand">مرساة الأعمال</div></div>
+    <button class="topbar-btn" onclick="showScreen('screen-landing')">→ الرئيسية</button>
+  </div>
+  <div class="login-wrap">
+    <div class="login-title">اختر طريقة الدخول</div>
+    <div style="font-size:13px;color:var(--mt);margin-top:-12px">حدد بوابتك للوصول إلى المنصة</div>
+    <div class="login-cards">
+      <div class="login-card client" onclick="showScreen('screen-client')">
+        <div class="login-icon" style="background:var(--al)">🏢</div>
+        <h3>بوابة العميل</h3>
+        <p>ابدأ رحلة التطوير المؤسسي من تشخيص المشكلة إلى إثبات فعالية الحل</p>
+        <div style="margin-top:14px"><button class="btn-gold" style="width:100%;font-size:13px;padding:8px">دخول العميل</button></div>
+      </div>
+      <div class="login-card" onclick="showScreen('screen-expert')">
+        <div class="login-icon" style="background:var(--gl)">👤</div>
+        <h3>بوابة الخبراء</h3>
+        <p>إدارة المشاريع والعملاء ومتابعة التنفيذ وإصدار التقارير</p>
+        <div style="margin-top:14px"><button class="btn-primary" style="width:100%;font-size:13px;padding:8px">دخول الخبراء</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="screen-client" class="screen">
+  <div class="topbar">
+    <div><div class="topbar-brand">مرساة — بوابة العميل</div></div>
+    <div class="topbar-nav">
+      <button class="topbar-btn" onclick="showScreen('screen-landing')">→ الرئيسية</button>
+    </div>
+  </div>
+  <div class="portal-layout">
+    <div class="sidebar">
+      <div class="sidebar-brand"><div class="name">شركة الأفق</div><div class="role">مشروع التميز المؤسسي</div></div>
+      <div class="sidebar-menu">
+        <div class="menu-item active" onclick="setClientStep(1)"><div class="menu-dot"></div>تشخيص المشكلة</div>
+        <div class="menu-item" onclick="setClientStep(2)"><div class="menu-dot"></div>بنك المؤشرات</div>
+        <div class="menu-item" onclick="setClientStep(3)"><div class="menu-dot"></div>التوصيات والمهام</div>
+        <div class="menu-item" onclick="setClientStep(4)"><div class="menu-dot"></div>لوحة التنفيذ</div>
+        <div class="menu-item" onclick="setClientStep(5)"><div class="menu-dot"></div>التقارير اللحظية</div>
+        <div class="menu-item" onclick="setClientStep(6)"><div class="menu-dot"></div>الرسائل</div>
+      </div>
+    </div>
+    <div class="main-area" id="client-main"></div>
+  </div>
+</div>
+
+<div id="screen-expert" class="screen">
+  <div class="topbar">
+    <div><div class="topbar-brand">مرساة — بوابة الخبراء</div></div>
+    <div class="topbar-nav">
+      <button class="topbar-btn" onclick="showScreen('screen-landing')">→ الرئيسية</button>
+    </div>
+  </div>
+  <div class="portal-layout">
+    <div class="sidebar">
+      <div class="sidebar-brand"><div class="name">أ. سارة العمري</div><div class="role">خبير تطوير مؤسسي</div></div>
+      <div class="sidebar-menu">
+        <div class="menu-item active" onclick="setExpertTab('projects')"><div class="menu-dot"></div>المشاريع</div>
+        <div class="menu-item" onclick="setExpertTab('tasks')"><div class="menu-dot"></div>المهام المطلوبة</div>
+        <div class="menu-item" onclick="setExpertTab('reports')"><div class="menu-dot"></div>التقارير</div>
+        <div class="menu-item" onclick="setExpertTab('messages')"><div class="menu-dot"></div>الرسائل</div>
+        <div class="menu-item" onclick="setExpertTab('add')"><div class="menu-dot"></div>+ إضافة مشروع</div>
+      </div>
+    </div>
+    <div class="main-area" id="expert-main"></div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+let clientStep = 1;
+let expertTab = 'projects';
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if (id === 'screen-client') renderClientStep(clientStep);
+  if (id === 'screen-expert') renderExpertTab(expertTab);
+}
+
+function setClientStep(n) {
+  clientStep = n;
+  document.querySelectorAll('#screen-client .menu-item').forEach((el, i) => {
+    el.classList.toggle('active', i === n - 1);
+  });
+  renderClientStep(n);
+}
+
+function setExpertTab(tab) {
+  expertTab = tab;
+  const labels = ['projects','tasks','reports','messages','add'];
+  document.querySelectorAll('#screen-expert .menu-item').forEach((el, i) => {
+    el.classList.toggle('active', labels[i] === tab);
+  });
+  renderExpertTab(tab);
+}
+
+function renderClientStep(n) {
+  const el = document.getElementById('client-main');
+  const steps = [
+    {label:'تشخيص المشكلة',done:false},
+    {label:'بنك المؤشرات',done:false},
+    {label:'التوصيات',done:false},
+    {label:'لوحة التنفيذ',done:false},
+    {label:'التقارير',done:false},
+    {label:'الرسائل',done:false}
+  ];
+  let stepsBar = `<div class="steps-bar">`;
+  steps.forEach((s, i) => {
+    const cls = i + 1 < n ? 'done' : i + 1 === n ? 'active' : '';
+    stepsBar += `<div class="step ${cls}" onclick="setClientStep(${i+1})">
+      <div class="step-num">${i + 1 < n ? '✓' : i+1}</div>
+      <div class="step-lbl">${s.label}</div>
+    </div>`;
+    if(i < steps.length - 1) stepsBar += `<div class="step-arrow">‹</div>`;
+  });
+  stepsBar += `</div>`;
+
+  let content = '';
+  if(n === 1) content = `
+    <div class="main-header">
+      <div><div class="main-title">تشخيص المشكلة الجذرية</div><div class="main-sub">وصف المشكلة وتوثيق الوضع الصفري</div></div>
+      <span class="badge badge-gold">المرحلة 1 من 5</span>
+    </div>
+    <div class="content-pad">
+      <div class="card">
+        <div class="card-title">تعريف المشكلة الجوهرية</div>
+        <div class="form-row"><label class="form-label">المشكلة الرئيسية التي تواجهها المؤسسة</label>
+          <textarea class="form-textarea" placeholder="صِف المشكلة بدقة — ليس الأعراض بل الجذر...">ضعف ربط الأهداف الاستراتيجية بالأداء التشغيلي اليومي مما يُفقد الفريق الوضوح والاتجاه</textarea></div>
+        <div class="form-grid">
+          <div class="form-row"><label class="form-label">القطاع</label>
+            <select class="form-select"><option>تجزئة وخدمات</option><option>حكومي</option><option>صناعي</option></select></div>
+          <div class="form-row"><label class="form-label">حجم المؤسسة</label>
+            <select class="form-select"><option>50 – 200 موظف</option><option>200 – 500</option><option>+500</option></select></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">مؤشرات الوضع الصفري <small>تُقفَل بعد الحفظ ولا تُعدَّل</small></div>
+        <div class="form-grid">
+          <div class="form-row"><label class="form-label">معدل تحقيق الأهداف الحالي</label>
+            <input class="form-input" value="38%" /></div>
+          <div class="form-row"><label class="form-label">رضا الموظفين (من 100)</label>
+            <input class="form-input" value="54" /></div>
+          <div class="form-row"><label class="form-label">كفاءة العمليات التشغيلية</label>
+            <input class="form-input" value="61%" /></div>
+          <div class="form-row"><label class="form-label">وضوح الأدوار والمسؤوليات</label>
+            <input class="form-input" value="منخفض" /></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">الأسباب الجذرية المحتملة</div>
+        <div>
+          <span class="tag tag-active">غياب نظام متابعة الأهداف</span>
+          <span class="tag tag-active">ضعف التواصل بين الإدارات</span>
+          <span class="tag tag-inactive">نقص الكوادر</span>
+          <span class="tag tag-active">غياب مؤشرات أداء واضحة</span>
+          <span class="tag tag-inactive">ضعف البنية التقنية</span>
+          <span class="tag tag-active">غياب ثقافة المساءلة</span>
+        </div>
+      </div>
+    </div>
+    <div class="action-bar">
+      <button class="btn-secondary">حفظ مسودة</button>
+      <button class="btn-primary" onclick="setClientStep(2)">التالي: بنك المؤشرات ←</button>
+    </div>`;
+
+  else if(n === 2) content = `
+    <div class="main-header">
+      <div><div class="main-title">بنك المؤشرات الذاتية</div><div class="main-sub">اختر المؤشرات المناسبة لقياس فعالية الحل</div></div>
+      <span class="badge badge-green">المرحلة 2 من 5</span>
+    </div>
+    <div class="content-pad">
+      <div class="card">
+        <div class="card-title">المستوى الأول — مؤشرات التنفيذ</div>
+        <div>
+          <span class="tag tag-active">نسبة اكتمال المهام</span>
+          <span class="tag tag-active">الالتزام بالجداول الزمنية</span>
+          <span class="tag tag-inactive">عدد الاجتماعات المنعقدة</span>
+          <span class="tag tag-active">نسبة التوصيات المنفذة</span>
+          <span class="tag tag-inactive">ساعات التدريب</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">المستوى الثاني — مؤشرات الأداء</div>
+        <div>
+          <span class="tag tag-active">معدل تحقيق الأهداف الاستراتيجية</span>
+          <span class="tag tag-active">رضا الموظفين</span>
+          <span class="tag tag-active">كفاءة العمليات</span>
+          <span class="tag tag-inactive">معدل الأخطاء التشغيلية</span>
+          <span class="tag tag-active">وضوح الأدوار</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">المستوى الثالث — فعالية الحل واستدامته</div>
+        <div>
+          <span class="tag tag-active">استمرار الأداء بعد انتهاء المشروع</span>
+          <span class="tag tag-active">قدرة الفريق الداخلي على الاستمرار</span>
+          <span class="tag tag-active">انعدام الحاجة لتدخل خارجي متكرر</span>
+          <span class="tag tag-inactive">معدل عودة المشكلة</span>
+        </div>
+      </div>
+      <div style="padding:8px 0;font-size:12px;color:var(--mt)">✓ 9 مؤشرات محددة من أصل 24 متاحاً</div>
+    </div>
+    <div class="action-bar">
+      <button class="btn-secondary" onclick="setClientStep(1)">→ السابق</button>
+      <button class="btn-primary" onclick="setClientStep(3)">التالي: التوصيات والمهام ←</button>
+    </div>`;
+
+  else if(n === 3) content = `
+    <div class="main-header">
+      <div><div class="main-title">التوصيات والمهام</div><div class="main-sub">ربط كل توصية بمؤشر ومالك وهدف</div></div>
+      <span class="badge badge-blue">المرحلة 3 من 5</span>
+    </div>
+    <div class="content-pad">
+      ${['بناء نظام إدارة أهداف مرتبط بالخطة الاستراتيجية','تطوير برنامج تواصل داخلي دوري بين الإدارات','تدريب القيادة على ثقافة المساءلة والأداء'].map((r, i) => `
+      <div class="card">
+        <div class="card-title">التوصية ${i+1} <span class="badge badge-${['green','blue','gold'][i]}">${['عالية الأولوية','متوسطة','عالية'][i]}</span></div>
+        <div style="font-size:14px;color:var(--sl);margin-bottom:10px">${r}</div>
+        <div class="form-grid">
+          <div class="form-row"><label class="form-label">المسؤول</label>
+            <select class="form-select"><option>${['مدير التخطيط','مدير الموارد البشرية','مدير التطوير'][i]}</option></select></div>
+          <div class="form-row"><label class="form-label">الموعد النهائي</label>
+            <input class="form-input" value="${['30 يونيو 2025','15 يوليو 2025','31 يوليو 2025'][i]}" /></div>
+          <div class="form-row"><label class="form-label">المؤشر المرتبط</label>
+            <select class="form-select"><option>${['معدل تحقيق الأهداف','وضوح الأدوار','رضا الموظفين'][i]}</option></select></div>
+          <div class="form-row"><label class="form-label">الهدف الاستراتيجي</label>
+            <select class="form-select"><option>التميز المؤسسي</option></select></div>
+        </div>
+      </div>`).join('')}
+    </div>
+    <div class="action-bar">
+      <button class="btn-secondary" onclick="setClientStep(2)">→ السابق</button>
+      <button class="btn-primary" onclick="setClientStep(4)">التالي: لوحة التنفيذ ←</button>
+    </div>`;
+
+  else if(n === 4) content = `
+    <div class="main-header">
+      <div><div class="main-title">لوحة التنفيذ</div><div class="main-sub">مشروع التميز المؤسسي — شركة الأفق</div></div>
+      <span class="badge badge-green">قيد التنفيذ</span>
+    </div>
+    <div class="content-pad">
+      <div class="kpi-row">
+        <div class="kpi-card"><div class="kpi-val" style="color:var(--g1)">73%</div><div class="kpi-lbl">نسبة الإنجاز الكلي</div><div class="kpi-delta delta-up">↑ 12% هذا الشهر</div></div>
+        <div class="kpi-card"><div class="kpi-val" style="color:var(--au)">3/5</div><div class="kpi-lbl">توصيات قيد التنفيذ</div><div class="kpi-delta delta-neutral">2 في الانتظار</div></div>
+        <div class="kpi-card"><div class="kpi-val" style="color:var(--b1)">62%</div><div class="kpi-lbl">تحقيق الأهداف</div><div class="kpi-delta delta-up">↑ من 38%</div></div>
+        <div class="kpi-card"><div class="kpi-val" style="color:var(--p1)">74</div><div class="kpi-lbl">رضا الموظفين</div><div class="kpi-delta delta-up">↑ من 54</div></div>
+      </div>
+      <div class="rec-row">
+        ${[
+          {t:'نظام إدارة الأهداف',p:80,c:'#059669',o:'م. التخطيط',st:'متقدم'},
+          {t:'التواصل الداخلي',p:55,c:'var(--au)',o:'م. الموارد البشرية',st:'قيد التنفيذ'},
+          {t:'تدريب القيادة',p:30,c:'var(--b1)',o:'م. التطوير',st:'بدأ للتو'},
+          {t:'توثيق الإجراءات',p:90,c:'#059669',o:'فريق الجودة',st:'يكتمل قريباً'}
+        ].map(r => `<div class="rec-card">
+          <div class="rec-title">${r.t}</div>
+          <div class="rec-meta"><span class="badge badge-gray">${r.st}</span><span class="rec-owner">${r.o}</span></div>
+          <div class="progress-bar"><div class="progress-fill" style="width:${r.p}%;background:${r.c}"></div></div>
+          <div style="font-size:11px;color:var(--mt);margin-top:4px;text-align:left">${r.p}%</div>
+        </div>`).join('')}
+      </div>
+      <div class="card">
+        <div class="card-title">تطور المؤشرات</div>
+        <div class="chart-wrap"><canvas id="kpiChart" role="img" aria-label="مخطط تطور مؤشرات الأداء خلال المشروع"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-title">فريق المشروع</div>
+        <div class="members-row">
+          ${[['م.ت','مدير التخطيط','var(--g1)'],['ه.م','موارد بشرية','var(--b1)'],['ر.ع','مدير التطوير','var(--p1)'],['س.ا','فريق الجودة','var(--au)']].map(([i,r,c]) => `
+          <div class="member-chip">
+            <div class="member-avatar" style="background:${c}">${i}</div>
+            <div><div class="member-name">${r}</div><div class="member-role">عضو فريق</div></div>
+          </div>`).join('')}
+        </div>
+      </div>
+    </div>
+    <div class="action-bar">
+      <button class="btn-secondary" onclick="setClientStep(3)">→ السابق</button>
+      <button class="btn-primary" onclick="setClientStep(5)">التالي: التقارير ←</button>
+    </div>`;
+
+  else if(n === 5) content = `
+    <div class="main-header">
+      <div><div class="main-title">التقارير اللحظية</div><div class="main-sub">تقارير موضوعية مبنية على البيانات</div></div>
+      <button class="btn-gold" style="font-size:12px;padding:6px 14px">تصدير PDF</button>
+    </div>
+    <div class="content-pad">
+      <div class="report-grid">
+        ${[
+          {icon:'📊',bg:'var(--gl)',t:'تقرير الأثر الثلاثي',d:'تنفيذ + أداء + فعالية الحل واستدامته'},
+          {icon:'📈',bg:'var(--bl)',t:'تقرير تطور المؤشرات',d:'مقارنة قبل/بعد على المستويات الثلاثة'},
+          {icon:'✅',bg:'var(--al)',t:'تقرير التوصيات',d:'حالة كل توصية ونسبة تحقيقها'},
+          {icon:'🏅',bg:'var(--pl)',t:'شهادة فعالية الحل',d:'إثبات موضوعي بأن المشكلة الجذرية عولجت'}
+        ].map(r => `<div class="report-card">
+          <div class="report-icon" style="background:${r.bg}"><span style="font-size:18px">${r.icon}</span></div>
+          <div class="report-title">${r.t}</div>
+          <div class="report-desc">${r.d}</div>
+          <button class="btn-secondary" style="font-size:12px;padding:6px 14px;width:100%">عرض التقرير</button>
+        </div>`).join('')}
+      </div>
+      <div class="card">
+        <div class="card-title">ملخص الأثر — قبل وبعد</div>
+        <div class="chart-wrap"><canvas id="impactChart" role="img" aria-label="مخطط مقارنة مؤشرات الأداء قبل وبعد المشروع"></canvas></div>
+      </div>
+    </div>`;
+
+  else if(n === 6) content = `
+    <div class="main-header">
+      <div><div class="main-title">الرسائل</div><div class="main-sub">تواصل مع فريق مرساة</div></div>
+    </div>
+    <div class="content-pad">
+      <div class="msg-layout">
+        <div class="msg-list">
+          ${[
+            {n:'أ. سارة العمري',p:'موعد جلسة المراجعة...',a:true,u:true},
+            {n:'فريق مرساة',p:'تم رفع تقرير المرحلة',a:false,u:false},
+            {n:'م. خالد',p:'الجدول الزمني المحدث',a:false,u:true}
+          ].map(m => `<div class="msg-item ${m.a?'active':''}">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <div class="msg-item-name">${m.n}</div>
+              ${m.u?'<div class="msg-unread"></div>':''}
+            </div>
+            <div class="msg-item-preview">${m.p}</div>
+          </div>`).join('')}
+        </div>
+        <div class="chat-area">
+          <div class="chat-header"><h4>أ. سارة العمري</h4><p>خبير تطوير مؤسسي — متاح الآن</p></div>
+          <div class="chat-msgs">
+            <div class="msg-bubble msg-me">مرحباً، هل يمكن مراجعة نتائج مؤشرات الشهر الماضي؟<div class="msg-time">10:30 ص</div></div>
+            <div class="msg-bubble msg-other">بالتأكيد، لاحظنا تحسناً ملحوظاً في معدل تحقيق الأهداف — من 38% إلى 62%.<div class="msg-time">10:33 ص</div></div>
+            <div class="msg-bubble msg-me">رائع، متى يمكن استلام تقرير الأثر الكامل؟<div class="msg-time">10:35 ص</div></div>
+            <div class="msg-bubble msg-other">سيكون جاهزاً خلال يومين، سنرسل إشعاراً فور اكتماله.<div class="msg-time">10:36 ص</div></div>
+          </div>
+          <div class="chat-input-row">
+            <input type="text" placeholder="اكتب رسالتك..." />
+            <button class="send-btn">إرسال</button>
+          </div>
+        </div>
+      </div>
+    </div>`;
+
+  el.innerHTML = stepsBar + `<div id="client-content">${content}</div>`;
+  if(n === 4) renderKpiChart();
+  if(n === 5) renderImpactChart();
+}
+
+function renderKpiChart() {
+  setTimeout(() => {
+    const ctx = document.getElementById('kpiChart');
+    if(!ctx) return;
+    new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: ['يناير','فبراير','مارس','أبريل','مايو','يونيو'],
+        datasets: [
+          {label:'تحقيق الأهداف', data:[38,44,50,55,59,62], borderColor:'#1A5C38', backgroundColor:'rgba(26,92,56,.08)', tension:.4, fill:true},
+          {label:'رضا الموظفين', data:[54,57,61,66,70,74], borderColor:'#B8860B', backgroundColor:'rgba(184,134,11,.05)', tension:.4, fill:false}
+        ]
+      },
+      options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:false,min:30,grid:{color:'rgba(0,0,0,.06)'}}}}
+    });
+  }, 100);
+}
+
+function renderImpactChart() {
+  setTimeout(() => {
+    const ctx = document.getElementById('impactChart');
+    if(!ctx) return;
+    new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: ['تحقيق الأهداف','رضا الموظفين','كفاءة العمليات','وضوح الأدوار'],
+        datasets: [
+          {label:'قبل', data:[38,54,61,35], backgroundColor:'rgba(74,85,104,.25)', borderRadius:4},
+          {label:'بعد', data:[62,74,78,71], backgroundColor:'#1A5C38', borderRadius:4}
+        ]
+      },
+      options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,max:100,grid:{color:'rgba(0,0,0,.06)'}}}}
+    });
+  }, 100);
+}
+
+function renderExpertTab(tab) {
+  const el = document.getElementById('expert-main');
+  let content = '';
+
+  if(tab === 'projects') {
+    content = `
+      <div class="main-header">
+        <div><div class="main-title">إدارة المشاريع</div><div class="main-sub">جميع المشاريع والاستشارات</div></div>
+        <button class="btn-primary" onclick="setExpertTab('add')">+ مشروع جديد</button>
+      </div>
+      <div class="proj-tabs">
+        <div class="proj-tab active">كل المشاريع (6)</div>
+        <div class="proj-tab">قيد التنفيذ (3)</div>
+        <div class="proj-tab">في التعاقد (2)</div>
+        <div class="proj-tab">مغلقة (1)</div>
+      </div>
+      <div class="proj-list">
+        ${[
+          {n:'شركة الأفق',s:'قيد التنفيذ',p:'التميز المؤسسي',pr:73,badge:'badge-green'},
+          {n:'مجموعة النور',s:'قيد التنفيذ',p:'الحوكمة الرقمية',pr:45,badge:'badge-blue'},
+          {n:'جمعية البناء',s:'قيد التنفيذ',p:'تمكين القدرات',pr:88,badge:'badge-green'},
+          {n:'شركة المدار',s:'في التعاقد',p:'الاستدامة المؤسسية',pr:0,badge:'badge-gold'},
+          {n:'هيئة التطوير',s:'في التعاقد',p:'قياس الأثر',pr:0,badge:'badge-gold'},
+          {n:'مؤسسة الريادة',s:'مغلق ✓',p:'الابتكار المؤسسي',pr:100,badge:'badge-gray'}
+        ].map(p => `<div class="proj-item">
+          <div class="proj-info">
+            <h4>${p.n}</h4>
+            <p>${p.p} · ${p.s}</p>
+            ${p.pr > 0 ? `<div style="margin-top:6px;width:160px"><div class="progress-bar"><div class="progress-fill" style="width:${p.pr}%;background:${p.pr===100?'#6B7280':'var(--g1)'}"></div></div><div style="font-size:10px;color:var(--mt);margin-top:2px">${p.pr}% إنجاز</div></div>` : ''}
+          </div>
+          <div class="proj-actions">
+            <span class="badge ${p.badge}">${p.s}</span>
+            <button class="btn-secondary" style="font-size:12px;padding:5px 12px">فتح</button>
+          </div>
+        </div>`).join('')}
+      </div>`;
+  }
+
+  else if(tab === 'tasks') {
+    content = `
+      <div class="main-header">
+        <div><div class="main-title">المهام المطلوبة</div><div class="main-sub">المهام المعلقة عليك في جميع المشاريع</div></div>
+        <span class="badge badge-gold">5 مهام متأخرة</span>
+      </div>
+      <div class="content-pad">
+        ${[
+          {t:'مراجعة تقرير المرحلة الثانية',pr:'شركة الأفق',d:'اليوم',c:'badge-gold',pri:'عاجل'},
+          {t:'تحديث بنك المؤشرات للربع الثاني',pr:'مجموعة النور',d:'غداً',c:'badge-blue',pri:'متوسط'},
+          {t:'جلسة متابعة مع الفريق التنفيذي',pr:'جمعية البناء',d:'15 يونيو',c:'badge-green',pri:'مجدول'},
+          {t:'إعداد عرض التعاقد النهائي',pr:'شركة المدار',d:'20 يونيو',c:'badge-gold',pri:'عاجل'},
+          {t:'رفع أدلة اكتمال المرحلة 3',pr:'شركة الأفق',d:'25 يونيو',c:'badge-green',pri:'مجدول'}
+        ].map(t => `<div class="card" style="margin-bottom:8px">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start">
+            <div>
+              <div style="font-size:14px;font-weight:700;color:var(--sl);margin-bottom:4px">${t.t}</div>
+              <div style="font-size:12px;color:var(--mt)">${t.pr} · الموعد: ${t.d}</div>
+            </div>
+            <div style="display:flex;gap:6px;align-items:center">
+              <span class="badge ${t.c}">${t.pri}</span>
+              <button class="btn-primary" style="font-size:11px;padding:5px 10px">تم ✓</button>
+            </div>
+          </div>
+        </div>`).join('')}
+      </div>`;
+  }
+
+  else if(tab === 'reports') {
+    content = `
+      <div class="main-header">
+        <div><div class="main-title">التقارير</div><div class="main-sub">استخراج التقارير لجميع المشاريع</div></div>
+        <button class="btn-gold">تصدير الكل</button>
+      </div>
+      <div class="content-pad">
+        <div class="report-grid">
+          ${[
+            {bg:'var(--gl)',t:'تقرير الأثر الثلاثي الموحد',d:'جميع المشاريع النشطة'},
+            {bg:'var(--bl)',t:'تقرير المؤشرات المقارن',d:'قبل/بعد لكل مشروع'},
+            {bg:'var(--al)',t:'تقرير التوصيات الموحد',d:'نسبة تنفيذ التوصيات'},
+            {bg:'var(--pl)',t:'تقرير الأداء الإجمالي',d:'لوحة موحدة لجميع العملاء'}
+          ].map(r => `<div class="report-card">
+            <div class="report-icon" style="background:${r.bg}"><span style="font-size:18px">📄</span></div>
+            <div class="report-title">${r.t}</div>
+            <div class="report-desc">${r.d}</div>
+            <button class="btn-secondary" style="font-size:12px;padding:6px;width:100%">استخراج</button>
+          </div>`).join('')}
+        </div>
+        <div class="card">
+          <div class="card-title">أداء المحفظة الكاملة</div>
+          <div class="chart-wrap"><canvas id="portfolioChart" role="img" aria-label="مخطط معدل الإنجاز لمشاريع مرساة"></canvas></div>
+        </div>
+      </div>`;
+  }
+
+  else if(tab === 'messages') {
+    content = `
+      <div class="main-header">
+        <div><div class="main-title">الرسائل</div><div class="main-sub">تواصل مع العملاء</div></div>
+        <span class="badge badge-gold">3 رسائل غير مقروءة</span>
+      </div>
+      <div class="content-pad">
+        <div class="msg-layout">
+          <div class="msg-list">
+            ${[
+              {n:'شركة الأفق',p:'متى يصدر التقرير؟',a:true,u:true},
+              {n:'مجموعة النور',p:'شكراً على المتابعة',a:false,u:false},
+              {n:'جمعية البناء',p:'تأكيد موعد الجلسة',a:false,u:true}
+            ].map(m => `<div class="msg-item ${m.a?'active':''}">
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <div class="msg-item-name">${m.n}</div>
+                ${m.u?'<div class="msg-unread"></div>':''}
+              </div>
+              <div class="msg-item-preview">${m.p}</div>
+            </div>`).join('')}
+          </div>
+          <div class="chat-area">
+            <div class="chat-header"><h4>شركة الأفق</h4><p>مشروع التميز المؤسسي</p></div>
+            <div class="chat-msgs">
+              <div class="msg-bubble msg-other">متى يصدر تقرير المرحلة الثانية؟<div class="msg-time">أمس 3:10 م</div></div>
+              <div class="msg-bubble msg-me">سيكون جاهزاً غداً — ستصل إشعار فور اكتماله.<div class="msg-time">أمس 3:25 م</div></div>
+              <div class="msg-bubble msg-other">رائع، هل يتضمن شهادة فعالية الحل؟<div class="msg-time">أمس 3:27 م</div></div>
+            </div>
+            <div class="chat-input-row">
+              <input type="text" placeholder="اكتب ردك..." />
+              <button class="send-btn">إرسال</button>
+            </div>
+          </div>
+        </div>
+      </div>`;
+  }
+
+  else if(tab === 'add') {
+    content = `
+      <div class="main-header">
+        <div><div class="main-title">إضافة مشروع جديد</div><div class="main-sub">تسجيل مشروع ورحلة عميل جديد</div></div>
+      </div>
+      <div class="content-pad">
+        <div class="card">
+          <div class="card-title">بيانات العميل والمشروع</div>
+          <div class="form-grid">
+            <div class="form-row"><label class="form-label">اسم الجهة / الشركة</label><input class="form-input" placeholder="شركة / جمعية / جهة..." /></div>
+            <div class="form-row"><label class="form-label">اسم جهة الاتصال</label><input class="form-input" placeholder="الاسم الكامل" /></div>
+            <div class="form-row"><label class="form-label">البريد الإلكتروني</label><input class="form-input" placeholder="email@domain.com" /></div>
+            <div class="form-row"><label class="form-label">رقم الجوال</label><input class="form-input" placeholder="+966 5X XXX XXXX" /></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">تفاصيل المشروع</div>
+          <div class="form-grid">
+            <div class="form-row"><label class="form-label">الخدمة الرئيسية</label>
+              <select class="form-select"><option>الحوكمة الرقمية</option><option>الابتكار المؤسسي</option><option>التميز المؤسسي</option><option>تمكين القدرات</option><option>الاستدامة المؤسسية</option><option>قياس الأثر</option></select></div>
+            <div class="form-row"><label class="form-label">نموذج التسليم</label>
+              <select class="form-select"><option>90-Day Sprint</option><option>Rolling Advisory</option><option>Problem-First</option><option>Outcome Guarantee</option></select></div>
+            <div class="form-row"><label class="form-label">تاريخ البدء</label><input class="form-input" type="text" placeholder="يوم / شهر / سنة" /></div>
+            <div class="form-row"><label class="form-label">المرحلة الحالية</label>
+              <select class="form-select"><option>في التعاقد</option><option>بدء التشخيص</option><option>قيد التنفيذ</option></select></div>
+          </div>
+          <div class="form-row"><label class="form-label">ملاحظات أولية</label><textarea class="form-textarea" placeholder="أي معلومات ذات صلة بالمشروع..."></textarea></div>
+        </div>
+      </div>
+      <div class="action-bar">
+        <button class="btn-secondary" onclick="setExpertTab('projects')">إلغاء</button>
+        <button class="btn-primary">حفظ وبدء رحلة العميل ←</button>
+      </div>`;
+  }
+
+  el.innerHTML = content;
+  if(tab === 'reports') {
+    setTimeout(() => {
+      const ctx = document.getElementById('portfolioChart');
+      if(!ctx) return;
+      new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: ['الأفق','النور','البناء','المدار','الريادة'],
+          datasets: [{
+            label:'نسبة الإنجاز',
+            data:[73,45,88,0,100],
+            backgroundColor:['#1A5C38','#1A3D6B','#1A5C38','#B8860B','#6B7280'],
+            borderRadius:6
+          }]
+        },
+        options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,max:100,grid:{color:'rgba(0,0,0,.06)'}}}}
+      });
+    }, 100);
+  }
+}
+
+showScreen('screen-landing');
+</script>
